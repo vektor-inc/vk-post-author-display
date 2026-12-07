@@ -3,7 +3,7 @@ Contributors: kurudrive,dswebstudio,mypacecreator,gatespace,hnle,catherine8007,r
 Donate link:
 Tags: post,author
 Requires at least: 5.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.28.3
 License: GPLv2 or later
