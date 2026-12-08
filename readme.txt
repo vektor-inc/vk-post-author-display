@@ -5,7 +5,7 @@ Tags: post,author
 Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.28.3
+Stable tag: 1.28.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,9 @@ Display to Post Author Information Box on bottom of the contents.
 3. You can edit "Post author box title","Post list box title","Display post thumbnail image" and more...
 
 == Changelog ==
+
+= 1.28.4 =
+[ Other ] Updated "Tested up to" to WordPress 7.2.
 
 = 1.28.3 =
 [ Spec Change ] Show the post type slug after each post type name in the "Display post types" setting on the settings screen.
