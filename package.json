@@ -31,7 +31,7 @@
     "@babel/runtime": "^8.1.0"
   },
   "devDependencies": {
-    "@wordpress/env": "12.3.0",
+    "@wordpress/env": "12.4.1",
     "@wordpress/scripts": "^37.3.0",
     "gulp": "^5.0.0",
     "gulp-clean-css": "^4.3.0",
