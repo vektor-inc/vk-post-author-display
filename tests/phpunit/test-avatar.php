@@ -191,6 +191,41 @@ class AvatarTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Test pad_add_avatar_object_fit().
+	 * pad_add_avatar_object_fit() のテスト。
+	 *
+	 * @return void
+	 */
+	public function test_pad_add_avatar_object_fit() {
+		$test_cases = array(
+			array(
+				'test_condition_name' => '追加属性なし => style を追加',
+				'extra_attr'          => '',
+				'expected'            => 'style="object-fit:cover;"',
+			),
+			array(
+				'test_condition_name' => 'style 以外の属性あり => 残したまま style を追加',
+				'extra_attr'          => 'data-style="a"',
+				'expected'            => 'data-style="a" style="object-fit:cover;"',
+			),
+			array(
+				'test_condition_name' => 'style あり（アバターブロックの枠線） => 1つの style にまとめる',
+				'extra_attr'          => ' style="border-radius:8px;"',
+				'expected'            => ' style="object-fit:cover;border-radius:8px;"',
+			),
+			array(
+				'test_condition_name' => 'シングルクォートの style あり => 1つの style にまとめる',
+				'extra_attr'          => "style='border-radius:8px;'",
+				'expected'            => "style='object-fit:cover;border-radius:8px;'",
+			),
+		);
+
+		foreach ( $test_cases as $case ) {
+			$this->assertSame( $case['expected'], pad_add_avatar_object_fit( $case['extra_attr'] ), $case['test_condition_name'] );
+		}
+	}
+
+	/**
 	 * Test pad_replace_avatar_with_profile_image() through get_avatar_data().
 	 * get_avatar_data() を通して pad_replace_avatar_with_profile_image() をテストする。
 	 *
@@ -256,6 +291,11 @@ class AvatarTest extends WP_UnitTestCase {
 			$actual = 'photo-thumbnail.jpg' === wp_basename( $data['url'] );
 			$this->assertSame( $case['expected'], $actual, $case['test_condition_name'] );
 			$this->assertTrue( $data['found_avatar'], $case['test_condition_name'] );
+
+			// The style that prevents distortion is output only when the avatar is replaced.
+			// ゆがみを防ぐ style は、差し替えたときだけ出力される。
+			$html = get_avatar( $user_id, 96, '', '', $case['args'] );
+			$this->assertSame( $case['expected'], false !== strpos( $html, 'object-fit:cover;' ), $case['test_condition_name'] );
 		}
 		delete_option( 'pad_plugin_options' );
 	}

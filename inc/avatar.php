@@ -84,6 +84,20 @@ function pad_get_square_image_url( $attachment_id, $size ) {
 }
 
 /**
+ * Add object-fit: cover to the extra attributes of the avatar img tag.
+ * アバターの img タグの追加属性に、object-fit: cover を加える。
+ *
+ * @param string $extra_attr Extra attributes. / 追加属性。
+ * @return string Extra attributes with the style added. / スタイルを加えた追加属性。
+ */
+function pad_add_avatar_object_fit( $extra_attr ) {
+	// Merge into the existing style attribute (e.g. the border of the Avatar block): a second style attribute would be ignored.
+	// 既存の style 属性（アバターブロックの枠線など）にまとめる。style 属性を2つ書くと、後ろが無視されるため。
+	$merged = preg_replace( '/(^|\s)style=(["\'])/', '$1style=$2object-fit:cover;', $extra_attr, 1, $count );
+	return $count ? $merged : trim( $extra_attr . ' style="object-fit:cover;"' );
+}
+
+/**
  * Replace the avatar with the profile picture when the setting is on.
  * 設定が ON のとき、アバターをプロフィール写真に差し替える。
  *
@@ -122,6 +136,9 @@ function pad_replace_avatar_with_profile_image( $args, $id_or_email ) {
 
 	$args['url']          = $url;
 	$args['found_avatar'] = true;
+	// A small image without a square version is used as is, so crop it on display instead of stretching it.
+	// 正方形の縮小版が無い小さな画像は元画像のまま使うため、引き伸ばさずに表示側で切り抜く。
+	$args['extra_attr'] = pad_add_avatar_object_fit( isset( $args['extra_attr'] ) ? $args['extra_attr'] : '' );
 	return $args;
 }
 add_filter( 'pre_get_avatar_data', 'pad_replace_avatar_with_profile_image', 10, 2 );
