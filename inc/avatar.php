@@ -93,7 +93,10 @@ function pad_get_square_image_url( $attachment_id, $size ) {
 function pad_add_avatar_object_fit( $extra_attr ) {
 	// Merge into the existing style attribute (e.g. the border of the Avatar block): a second style attribute would be ignored.
 	// 既存の style 属性（アバターブロックの枠線など）にまとめる。style 属性を2つ書くと、後ろが無視されるため。
-	$merged = preg_replace( '/(^|\s)style=(["\'])/', '$1style=$2object-fit:cover;', $extra_attr, 1, $count );
+	// Skip quoted values first, so that "style=" inside another attribute (e.g. title) is not changed.
+	// 引用符で囲まれた値は先に読み飛ばし、ほかの属性（title など）の値に含まれる「style=」を書き換えないようにする。
+	$pattern = '/(?:"[^"]*"|\'[^\']*\')(*SKIP)(*FAIL)|(?<!\S)style=["\']/';
+	$merged  = preg_replace( $pattern, '$0object-fit:cover;', $extra_attr, 1, $count );
 	return $count ? $merged : trim( $extra_attr . ' style="object-fit:cover;"' );
 }
 

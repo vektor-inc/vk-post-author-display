@@ -218,6 +218,16 @@ class AvatarTest extends WP_UnitTestCase {
 				'extra_attr'          => "style='border-radius:8px;'",
 				'expected'            => "style='object-fit:cover;border-radius:8px;'",
 			),
+			array(
+				'test_condition_name' => 'ほかの属性の値に style= が含まれる => その値は変えずに style を追加',
+				'extra_attr'          => "title='例: style=\"rounded\"'",
+				'expected'            => "title='例: style=\"rounded\"' style=\"object-fit:cover;\"",
+			),
+			array(
+				'test_condition_name' => 'ほかの属性の値に style= が含まれ、style もあり => 実際の style だけにまとめる',
+				'extra_attr'          => "title='例: style=\"rounded\"' style=\"border-radius:8px;\"",
+				'expected'            => "title='例: style=\"rounded\"' style=\"object-fit:cover;border-radius:8px;\"",
+			),
 		);
 
 		foreach ( $test_cases as $case ) {
