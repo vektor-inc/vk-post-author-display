@@ -84,6 +84,7 @@ require_once VK_PAD_DIR . 'admin/admin-profile.php';
 require_once VK_PAD_DIR . 'view.post-author.php';
 new Vk_Post_Author_Box();
 require_once VK_PAD_DIR . 'inc/register-meta.php';
+require_once VK_PAD_DIR . 'inc/avatar.php';
 require_once VK_PAD_DIR . 'hide_controller.php';
 
 /**
@@ -249,6 +250,9 @@ function pad_get_default_options() {
 		'auto_display'            => 'yes',
 		'post_types'              => array( 'post' => 'true' ),
 		'css_load_scope'          => 'post_types_only',
+		// Off by default so that updating the plugin does not change the avatars of the whole site.
+		// 更新しただけでサイト全体のアバターが変わらないよう、初期値は OFF にする。
+		'use_profile_image_as_avatar' => 'no',
 	);
 	return apply_filters( 'pad_default_options', $display_author_options );
 }
@@ -331,6 +335,9 @@ function pad_plugin_options_validate( $input ) {
 	$output['css_load_scope']          = in_array( $css_load_scope, $allowed_css_load_scopes, true )
 		? $css_load_scope
 		: $defaults['css_load_scope'];
+	// Only 'yes' turns the setting on.
+	// 'yes' のときだけ ON として保存する。
+	$output['use_profile_image_as_avatar'] = ( isset( $input['use_profile_image_as_avatar'] ) && 'yes' === $input['use_profile_image_as_avatar'] ) ? 'yes' : 'no';
 	if ( function_exists( 'vk_sanitize_array' ) ) {
 		$output['post_types'] = vk_sanitize_array( $input['post_types'] );
 	} else {

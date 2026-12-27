@@ -80,6 +80,26 @@ pad_tag_selector( $options_pad, $name );
 </td>
 </tr>
 <tr>
+<th><?php esc_html_e( 'Use the profile picture as the avatar', 'vk-post-author-display' ); ?></th>
+<td>
+	<?php
+	$avatar_choices = array(
+		'yes' => __( 'yes', 'vk-post-author-display' ),
+		'no'  => __( 'no', 'vk-post-author-display' ),
+	);
+	foreach ( $avatar_choices as $avatar_choice_value => $avatar_choice_label ) {
+		?>
+	<label class="form_horizontal_item">
+	<input type="radio" name="pad_plugin_options[use_profile_image_as_avatar]" value="<?php echo esc_attr( $avatar_choice_value ); ?>"<?php checked( $options_pad['use_profile_image_as_avatar'], $avatar_choice_value ); ?>> <?php echo esc_html( $avatar_choice_label ); ?>
+	</label>
+<?php } ?>
+	<p class="description">
+		<?php esc_html_e( 'If you select "yes", the profile picture set on the user profile screen is shown instead of Gravatar in the Avatar block, comments and the admin screen.', 'vk-post-author-display' ); ?>
+		<?php esc_html_e( 'Users without a profile picture keep their current avatar.', 'vk-post-author-display' ); ?>
+	</p>
+</td>
+</tr>
+<tr>
 <th><?php _e( 'Post list box title', 'vk-post-author-display' ); ?></th>
 <td><?php echo wp_kses_post( $options_pad['list_box_title'] ); ?> -> <input type="text" name="pad_plugin_options[list_box_title]" id="list_box_title" value="<?php echo esc_attr( $options_pad['list_box_title'] ); ?>" style="width:50%;" /></td>
 </tr>

@@ -31,6 +31,8 @@ Display to Post Author Information Box on bottom of the contents.
 
 == Changelog ==
 
+[ New Feature ] Add a setting to use the profile picture as the WordPress avatar (Avatar block, comments and admin screen) instead of Gravatar.
+
 = 1.28.4 =
 [ Other ] Updated "Tested up to" to WordPress 7.2.
 
